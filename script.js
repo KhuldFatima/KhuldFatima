@@ -1,128 +1,129 @@
-// ===== Day / Night Alpine Theme Toggle =====
+// ===== Day / Night Theme Toggle =====
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon = document.getElementById('themeIcon');
 const themeLabel = document.getElementById('themeLabel');
 const html = document.documentElement;
 
-const savedTheme = localStorage.getItem('kf_mountain_theme') || 'snow';
-applyTheme(savedTheme);
+const saved = localStorage.getItem('kf_orbit_theme') || 'night';
+applyTheme(saved);
 
 themeToggle.addEventListener('click', () => {
   const next = html.getAttribute('data-theme') === 'snow' ? 'night' : 'snow';
   applyTheme(next);
-  localStorage.setItem('kf_mountain_theme', next);
+  localStorage.setItem('kf_orbit_theme', next);
 });
 
-function applyTheme(theme) {
-  html.setAttribute('data-theme', theme);
-  if (theme === 'night') {
-    themeIcon.textContent = '☀';
-    themeLabel.textContent = 'Day';
-  } else {
-    themeIcon.textContent = '☾';
-    themeLabel.textContent = 'Night';
-  }
+function applyTheme(t) {
+  html.setAttribute('data-theme', t);
+  themeIcon.textContent = t === 'night' ? '☀' : '☾';
+  themeLabel.textContent = t === 'night' ? 'Day' : 'Night';
 }
 
-// ===== Mobile Menu =====
-const nav = document.getElementById('nav');
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
+// ===== SCROLL-DRIVEN MOUNTAIN ORBIT (3D Camera Pan around Peak) =====
+const mtnScene = document.getElementById('mtnScene');
+const hudFill = document.getElementById('hudFill');
+const hudAlt = document.getElementById('hudAlt');
+const hudSection = document.getElementById('hudSection');
+const orbitMarker = document.getElementById('orbitMarker');
 
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', open);
+let mouseX = 0, mouseY = 0;
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth - 0.5) * 14;
+  mouseY = (e.clientY / window.innerHeight - 0.5) * 10;
 });
 
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', false);
-  });
-});
+function updateOrbit() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
 
-// ===== Subtle Mountain Parallax & Nav Shadow =====
-const layerFar = document.querySelector('.layer-far');
-const layerMid = document.querySelector('.layer-mid');
-const layerNear = document.querySelector('.layer-near');
+  // Orbit angle goes 0 -> 360 degrees as user scrolls down
+  const deg = Math.round(progress * 360);
+  const rad = progress * Math.PI * 2;
 
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  nav.classList.toggle('scrolled', y > 24);
-  if (y < window.innerHeight) {
-    if (layerFar) layerFar.style.transform = `translateY(${y * 0.14}px)`;
-    if (layerMid) layerMid.style.transform = `translateY(${y * 0.08}px)`;
-    if (layerNear) layerNear.style.transform = `translateY(${y * 0.03}px)`;
+  // Move camera smoothly around the mountain (rotateY, slight pitch & lateral pan)
+  const rotY = Math.sin(rad) * 26 + mouseX;
+  const rotX = 6 + Math.cos(rad) * 8 - mouseY * 0.5;
+  const shiftX = Math.sin(rad) * 85;
+  const shiftY = Math.cos(rad) * 20;
+  const scale = 1 + Math.sin(progress * Math.PI) * 0.14;
+
+  if (mtnScene) {
+    mtnScene.style.transform = `translate3d(${shiftX}px, ${shiftY}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
   }
-}, { passive: true });
 
-// ===== Scroll Reveal & Active Nav Link =====
-const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
+  // Update orbit HUD & marker dot
+  if (hudFill) hudFill.style.height = `${progress * 100}%`;
+  if (hudAlt) hudAlt.textContent = `${deg}°`;
+  if (orbitMarker) {
+    const mx = 50 + Math.cos(rad) * 50;
+    const my = 50 + Math.sin(rad) * 50;
+    orbitMarker.style.left = `${mx}%`;
+    orbitMarker.style.top = `${my}%`;
+  }
+
+  requestAnimationFrame(updateOrbit);
+}
+requestAnimationFrame(updateOrbit);
+
+// ===== Active Section Observer =====
+const stops = document.querySelectorAll('.stop');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const obs = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-revealEls.forEach(el => revealObserver.observe(el));
+      stops.forEach(s => s.classList.remove('in-view'));
+      entry.target.classList.add('in-view');
 
-const sections = document.querySelectorAll('main section[id]');
-const navAnchors = document.querySelectorAll('.nav-links a');
-const navObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
+      const label = entry.target.dataset.label;
+      if (label && hudSection) hudSection.textContent = label;
+
       const id = entry.target.id;
-      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
     }
   });
-}, { rootMargin: '-35% 0px -55% 0px' });
-sections.forEach(s => navObserver.observe(s));
+}, { threshold: 0.45 });
 
-// ===== Gentle Falling Snowflakes =====
+stops.forEach(s => obs.observe(s));
+
+// ===== Falling Snow Canvas =====
 const canvas = document.getElementById('snowCanvas');
 const ctx = canvas.getContext('2d');
-let width, height, flakes = [];
+let w, h, flakes = [];
 
 function resize() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
 }
 window.addEventListener('resize', resize);
 resize();
 
-const FLAKE_COUNT = 42;
-for (let i = 0; i < FLAKE_COUNT; i++) {
+for (let i = 0; i < 48; i++) {
   flakes.push({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    r: Math.random() * 2.2 + 0.8,
-    speedY: Math.random() * 0.45 + 0.2,
-    drift: Math.random() * 0.35 - 0.175,
-    alpha: Math.random() * 0.5 + 0.25
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 2 + 0.8,
+    vy: Math.random() * 0.5 + 0.25,
+    vx: Math.random() * 0.4 - 0.2,
+    a: Math.random() * 0.5 + 0.25
   });
 }
 
 function drawSnow() {
-  ctx.clearRect(0, 0, width, height);
+  ctx.clearRect(0, 0, w, h);
   const isNight = html.getAttribute('data-theme') === 'night';
-  const baseColor = isNight ? '220, 238, 255' : '255, 255, 255';
-
+  const rgb = isNight ? '220,238,255' : '255,255,255';
   flakes.forEach(f => {
-    f.y += f.speedY;
-    f.x += f.drift + Math.sin(f.y * 0.01) * 0.15;
-
-    if (f.y > height + 6) { f.y = -6; f.x = Math.random() * width; }
-    if (f.x > width + 6) f.x = -6;
-    if (f.x < -6) f.x = width + 6;
-
+    f.y += f.vy;
+    f.x += f.vx + Math.sin(f.y * 0.01) * 0.12;
+    if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+    if (f.x > w) f.x = 0;
+    if (f.x < 0) f.x = w;
     ctx.beginPath();
     ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${baseColor}, ${f.alpha})`;
+    ctx.fillStyle = `rgba(${rgb},${f.a})`;
     ctx.fill();
   });
-
   requestAnimationFrame(drawSnow);
 }
 drawSnow();
