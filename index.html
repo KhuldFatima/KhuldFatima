@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Khuld Fatima — Cybersecurity & Systems</title>
+  <meta name="description" content="Khuld Fatima — Cybersecurity undergraduate at UET Lahore, focused on SOC operations, network defense, and systems engineering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,16 +12,13 @@
 </head>
 <body>
 
-  <!-- Scroll Progress / Orbit Altitude Indicator -->
-  <div class="orbit-hud" aria-hidden="true">
-    <span class="hud-label" id="hudSection">BASE CAMP</span>
-    <div class="hud-track"><div class="hud-fill" id="hudFill"></div></div>
-    <span class="hud-alt" id="hudAlt">0°</span>
-  </div>
+  <!-- Subtle falling snow canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- Minimal Floating Nav -->
+  <!-- Minimal floating nav -->
   <header class="nav" id="nav">
     <a href="#home" class="nav-logo">khuld<span class="dot">.</span></a>
+
     <nav class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#skills">Toolkit</a>
@@ -29,183 +27,312 @@
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
+
     <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Day/Night">
-        <span id="themeIcon">☾</span>
-        <span id="themeLabel">Night</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Day/Night Mountain Theme">
+        <span class="theme-icon" id="themeIcon">☾</span>
+        <span class="theme-label" id="themeLabel">Night</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Fixed 3D Interactive Snow Mountain Stage -->
-  <div class="stage-fixed" aria-hidden="true">
-    <canvas id="snowCanvas"></canvas>
-    <div class="mountain-orbit-wrap" id="mountainOrbit">
-      <!-- Glow behind the peak -->
-      <div class="peak-aura"></div>
-      <!-- Multi-layered Snow Mountain that rotates/shifts in 3D on scroll -->
-      <div class="mtn-3d-scene" id="mtnScene">
-        <!-- Back Ridge -->
-        <svg class="mtn-layer mtn-back" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="100,480 280,170 430,310 560,150 740,480" fill="var(--mtn-far-top)"/>
-          <polygon points="280,170 232,250 264,238 280,255 298,236 322,248" fill="var(--snow-shade)" opacity="0.85"/>
-          <polygon points="560,150 518,224 548,212 560,232 578,210 602,226" fill="var(--snow-shade)" opacity="0.85"/>
-        </svg>
+  <main>
 
-        <!-- Main Center Snow-Covered Peak -->
-        <svg class="mtn-layer mtn-main" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
-          <!-- Left lit face -->
-          <polygon points="120,490 400,70 400,490" fill="var(--mtn-mid-top)"/>
-          <!-- Right shaded face -->
-          <polygon points="400,70 680,490 400,490" fill="var(--mtn-mid-bot)"/>
-          <!-- Snow Cap Left -->
-          <polygon points="400,70 302,218 340,202 368,228 400,196" fill="var(--snow-bright)"/>
-          <!-- Snow Cap Right -->
-          <polygon points="400,70 400,196 432,226 462,204 498,218" fill="var(--snow-shade)"/>
-          <!-- Subtle ridge highlight -->
-          <polyline points="400,70 392,260 400,490" stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none"/>
-        </svg>
-
-        <!-- Foreground Alpine Slope & Mist -->
-        <svg class="mtn-layer mtn-front" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,500 L0,390 Q200,320 400,385 T800,360 L800,500 Z" fill="var(--mtn-near-top)"/>
-          <path d="M0,500 L0,430 Q260,380 520,435 T800,415 L800,500 Z" fill="var(--mtn-near-bot)" opacity="0.9"/>
-        </svg>
-
-        <!-- Orbit Ring around the Mountain -->
-        <div class="orbit-ring">
-          <span class="orbit-marker" id="orbitMarker"></span>
+    <!-- ================= HERO: SNOW-COVERED MOUNTAIN ================= -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <div class="altitude-pill">
+          <span class="pill-dot"></span>
+          <span>UET LAHORE · CYBERSECURITY</span>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- ================= SCROLLABLE ORBIT STOPS ================= -->
-  <main class="orbit-scroll">
+        <h1 class="hero-title">
+          Building resilient systems,<br>
+          <em>calm under pressure.</em>
+        </h1>
 
-    <!-- STOP 0: HERO -->
-    <section id="home" class="stop stop-hero" data-label="BASE CAMP" data-deg="0°">
-      <div class="stop-card hero-card">
-        <div class="pill"><span class="pill-dot"></span>UET LAHORE · CYBERSECURITY</div>
-        <h1>Khuld <em>Fatima</em></h1>
-        <p class="lead">Building resilient systems, calm under pressure. Scroll to orbit the peak.</p>
-        <div class="cta-row">
+        <p class="hero-sub">
+          Hi, I’m <strong>Khuld Fatima</strong> — focused on Security Operations (SOC), network forensics, and defensive automation.
+        </p>
+
+        <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">Explore Work</a>
-          <a href="#contact" class="btn btn-ghost">Contact</a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
         </div>
       </div>
+
+      <!-- Layered Snow-Covered Mountain SVG Scene -->
+      <div class="mountain-stage" aria-hidden="true">
+        <svg class="mountain-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="peakFarGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--mtn-far-top)"/>
+              <stop offset="100%" stop-color="var(--mtn-far-bot)"/>
+            </linearGradient>
+            <linearGradient id="peakMidGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--mtn-mid-top)"/>
+              <stop offset="100%" stop-color="var(--mtn-mid-bot)"/>
+            </linearGradient>
+            <linearGradient id="peakNearGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--mtn-near-top)"/>
+              <stop offset="100%" stop-color="var(--mtn-near-bot)"/>
+            </linearGradient>
+            <linearGradient id="snowCapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--snow-bright)"/>
+              <stop offset="100%" stop-color="var(--snow-shade)"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Distant Range -->
+          <path class="layer-far" d="M-40,420 L180,190 L320,275 L520,120 L740,260 L960,145 L1180,250 L1380,170 L1480,260 L1480,420 Z" fill="url(#peakFarGrad)"/>
+
+          <!-- Mid Range with Crisp Snow Caps -->
+          <g class="layer-mid">
+            <path d="M-40,420 L260,140 L480,310 L760,88 L1040,295 L1290,155 L1480,280 L1480,420 Z" fill="url(#peakMidGrad)"/>
+            <!-- Center Peak Snow Cap -->
+            <path d="M760,88 L678,162 L714,154 L738,176 L760,152 L784,174 L808,154 L842,164 Z" fill="url(#snowCapGrad)"/>
+            <!-- Left Peak Snow Cap -->
+            <path d="M260,140 L208,190 L236,184 L258,204 L280,186 L312,196 Z" fill="url(#snowCapGrad)" opacity="0.92"/>
+            <!-- Right Peak Snow Cap -->
+            <path d="M1290,155 L1236,204 L1264,196 L1288,214 L1312,198 L1340,206 Z" fill="url(#snowCapGrad)" opacity="0.9"/>
+          </g>
+
+          <!-- Soft Mist Band -->
+          <rect x="0" y="290" width="1440" height="130" fill="var(--mist)" opacity="0.35"/>
+
+          <!-- Foreground Snow Slopes -->
+          <path class="layer-near" d="M-40,420 L-40,340 Q220,285 480,345 T1040,330 T1480,350 L1480,420 Z" fill="url(#peakNearGrad)"/>
+          <path class="layer-front" d="M-40,420 L-40,378 Q340,332 720,382 T1480,368 L1480,420 Z" fill="var(--bg)"/>
+        </svg>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About">↓</a>
     </section>
 
-    <!-- STOP 1: ABOUT (Left side of mountain) -->
-    <section id="about" class="stop stop-left" data-label="NORTH RIDGE" data-deg="60°">
-      <div class="stop-card glass-panel about-panel">
-        <span class="eyebrow">01 — About</span>
-        <div class="about-layout">
-          <div class="photo-box">
-            <img src="images/IMG_5323.JPG" alt="Khuld Fatima" class="profile-photo">
-          </div>
-          <div>
-            <h2>Dissecting attack surfaces, <em>building cleanly.</em></h2>
-            <p>Cybersecurity undergraduate at <strong>UET Lahore</strong> focused on <strong>Security Operations (SOC)</strong>, telemetry analysis, and cloud defense — turning noisy signals into clear, resilient barriers.</p>
-            <div class="mini-stats">
-              <div><strong>UET '29</strong><span>Track</span></div>
-              <div><strong>Blue Team</strong><span>Focus</span></div>
-              <div><strong>Linux</strong><span>Workspace</span></div>
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section reveal">
+      <div class="section-label">01 — About</div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title">Dissecting attack surfaces, <em>building cleanly.</em></h2>
+          <p>
+            I am a cybersecurity undergraduate at the <strong>University of Engineering and Technology (UET), Lahore</strong>. My work centers around <strong>Security Operations (SOC)</strong>, telemetry analysis, and cloud defense — turning noisy signals into clear, resilient barriers.
+          </p>
+          <p>
+            Beyond triage, I build from the ground up. Whether engineering transactional backends with relational integrity or writing logic to inspect network traffic, I believe strong defense starts at the code layer.
+          </p>
+
+          <div class="about-metrics">
+            <div class="metric">
+              <span class="metric-val">UET '29</span>
+              <span class="metric-lbl">Cybersecurity</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">Blue Team</span>
+              <span class="metric-lbl">Primary Focus</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">Linux / CLI</span>
+              <span class="metric-lbl">Workspace</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- STOP 2: TOOLKIT (Right side of mountain) -->
-    <section id="skills" class="stop stop-right" data-label="EAST FACE" data-deg="120°">
-      <div class="stop-card glass-panel">
-        <span class="eyebrow">02 — Toolkit</span>
-        <h2>Languages & <em>Defensive Stack</em></h2>
-        <div class="stack-grid">
-          <div class="stack-item">
-            <h3>Security</h3>
-            <div class="chips"><span>Wireshark</span><span>Nmap</span><span>Kali Linux</span><span>Log Triage</span><span>TryHackMe</span><span>HTB</span></div>
+        <!-- Real Photo Frame: replace images/khuld_photo.jpg with your uploaded picture -->
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img src="images/profile.jpg" alt="Khuld Fatima" class="profile-photo">
           </div>
-          <div class="stack-item">
-            <h3>Engineering</h3>
-            <div class="chips"><span>Python</span><span>Java (OOP)</span><span>SQL / MySQL</span><span>Bash</span><span>HTML / CSS</span></div>
+          <div class="photo-caption">
+            <span class="caption-name">Khuld Fatima</span>
+            <span class="caption-loc">Lahore, Pakistan</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STOP 3: LABS (Left side, higher altitude) -->
-    <section id="labs" class="stop stop-left" data-label="HIGH CAMP" data-deg="180°">
-      <div class="stop-card glass-panel">
-        <span class="eyebrow">03 — Practice</span>
-        <h2>Hands-On <em>Labs</em></h2>
-        <div class="labs-list">
-          <a href="https://tryhackme.com/p/khuld" target="_blank" rel="noopener" class="lab-row">
-            <div><strong>TryHackMe</strong><p>Defensive fundamentals, Linux systems, SOC triage.</p></div>
-            <span>↗</span>
-          </a>
-          <a href="https://profile.hackthebox.com/profile/019d475c-be23-7199-aa7c-114f652e1cdf?utm_medium=copy_url" target="_blank" rel="noopener" class="lab-row">
-            <div><strong>Hack The Box</strong><p>Vulnerability analysis & active machine investigations.</p></div>
-            <span>↗</span>
-          </a>
-          <a href="https://www.hackerrank.com/profile/khuld_eggstra" target="_blank" rel="noopener" class="lab-row">
-            <div><strong>HackerRank</strong><p>Core data structures & problem solving in Python/Java.</p></div>
-            <span>↗</span>
-          </a>
+    <!-- ================= TOOLKIT ================= -->
+    <section id="skills" class="section section-alt reveal">
+      <div class="section-inner">
+        <div class="section-label">02 — Toolkit</div>
+        <h2 class="section-title">Languages & <em>Defensive Stack</em></h2>
+
+        <div class="skills-grid">
+          <div class="glass-card">
+            <span class="card-num">01</span>
+            <h3>Security & Analysis</h3>
+            <p class="card-desc">Traffic inspection, attack surface enumeration, and system hardening.</p>
+            <div class="chips">
+              <span>Wireshark</span>
+              <span>Nmap</span>
+              <span>Log Triage</span>
+              <span>Kali Linux</span>
+              <span>TryHackMe</span>
+              <span>Hack The Box</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <span class="card-num">02</span>
+            <h3>Programming & Systems</h3>
+            <p class="card-desc">Application logic, data modeling, and structured scripting.</p>
+            <div class="chips">
+              <span>Python</span>
+              <span>Java (OOP)</span>
+              <span>SQL / MySQL</span>
+              <span>Bash</span>
+              <span>HTML / CSS</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <span class="card-num">03</span>
+            <h3>Current Focus</h3>
+            <p class="card-desc">Active investigative areas and defensive architecture.</p>
+            <ul class="clean-list">
+              <li>SOC Alert Validation & Triage</li>
+              <li>Cloud IAM & Least-Privilege Audits</li>
+              <li>Packet Inspection & Forensics</li>
+              <li>Threat Modeling & Detection Rules</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- STOP 4: PROJECTS (Right side) -->
-    <section id="projects" class="stop stop-right" data-label="WEST RIDGE" data-deg="240°">
-      <div class="stop-card glass-panel">
-        <span class="eyebrow">04 — Projects</span>
-        <h2>Selected <em>Work</em></h2>
-        <div class="proj-list">
-          <a href="https://github.com/KhuldFatima/RestaurantManagementSystem" target="_blank" rel="noopener" class="proj-item">
-            <h3>ZAUQ — Restaurant Management</h3>
-            <p>Dual-boundary Java & MySQL platform separating customer flows from protected admin controls.</p>
-            <span class="link-out">GitHub ↗</span>
-          </a>
-          <a href="https://github.com/KhuldFatima/PacmanGame" target="_blank" rel="noopener" class="proj-item">
-            <h3>Pac-Man Game Engine</h3>
-            <p>OOP recreation in Java Swing with grid collision detection, tick loops, and state management.</p>
-            <span class="link-out">GitHub ↗</span>
-          </a>
+    <!-- ================= LABS ================= -->
+    <section id="labs" class="section reveal">
+      <div class="section-label">03 — Practice</div>
+      <h2 class="section-title">Hands-On <em>Labs</em></h2>
+
+      <div class="labs-grid">
+        <a class="lab-card" href="https://tryhackme.com/p/khuld" target="_blank" rel="noopener">
+          <div class="lab-top">
+            <span class="lab-tag">TryHackMe</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>Defensive Rooms</h3>
+          <p>Methodical progression across defensive fundamentals, Linux systems, network enumeration, and SOC alert triage.</p>
+        </a>
+
+        <a class="lab-card" href="https://profile.hackthebox.com/profile/019d475c-be23-7199-aa7c-114f652e1cdf?utm_medium=copy_url" target="_blank" rel="noopener">
+          <div class="lab-top">
+            <span class="lab-tag">Hack The Box</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>Active Machines</h3>
+          <p>Penetration testing labs, vulnerability analysis, privilege escalation, and hands-on machine investigations.</p>
+        </a>
+
+        <a class="lab-card" href="https://www.hackerrank.com/profile/khuld_eggstra" target="_blank" rel="noopener">
+          <div class="lab-top">
+            <span class="lab-tag">HackerRank</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>Algorithmic Systems</h3>
+          <p>Core data structures, clean syntax execution, and problem-solving efficiency in Python and Java.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="section section-alt reveal">
+      <div class="section-inner">
+        <div class="section-label">04 — Projects</div>
+        <h2 class="section-title">Selected <em>Work</em></h2>
+
+        <div class="projects-stack">
+          <article class="project-row">
+            <div class="project-meta">
+              <span class="project-tag">Full-Stack Architecture</span>
+              <h3>ZAUQ — Restaurant Management System</h3>
+              <p>A dual-boundary platform separating customer interactions from operational controls, built with dynamic order ingestion, relational schema design, and protected admin interfaces.</p>
+              <div class="chips">
+                <span>Role Separation</span>
+                <span>MySQL</span>
+                <span>Java</span>
+              </div>
+            </div>
+            <a href="https://github.com/KhuldFatima/RestaurantManagementSystem" target="_blank" rel="noopener" class="project-btn">GitHub ↗</a>
+          </article>
+
+          <article class="project-row">
+            <div class="project-meta">
+              <span class="project-tag">Systems / OOP Engine</span>
+              <h3>Pac-Man Game Engine</h3>
+              <p>Object-oriented recreation of the classic arcade game featuring dynamic grid-based collision detection, 2D tick loops, frame synchronization, and state management in Java.</p>
+              <div class="chips">
+                <span>Java Swing</span>
+                <span>OOP Principles</span>
+                <span>Collision Physics</span>
+              </div>
+            </div>
+            <a href="https://github.com/KhuldFatima/PacmanGame" target="_blank" rel="noopener" class="project-btn">GitHub ↗</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- STOP 5: EDUCATION (Left side near summit) -->
-    <section id="education" class="stop stop-left" data-label="ALPINE CREST" data-deg="300°">
-      <div class="stop-card glass-panel">
-        <span class="eyebrow">05 — Background</span>
-        <h2>Academic <em>Timeline</em></h2>
-        <div class="tl-mini">
-          <div><span class="tl-yr">2025–2029</span><strong>BSc Cybersecurity</strong> — UET Lahore</div>
-          <div><span class="tl-yr">2022–2024</span><strong>FSc (A+)</strong> — Punjab Group of Colleges</div>
-          <div><span class="tl-yr">2022</span><strong>Matric</strong> — Sacred Heart Cathedral High School</div>
+    <!-- ================= EDUCATION ================= -->
+    <section id="education" class="section reveal">
+      <div class="section-label">05 — Background</div>
+      <h2 class="section-title">Academic <em>Timeline</em></h2>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-date">2025 — 2029</span>
+          <div class="tl-body">
+            <h3>BSc in Cybersecurity</h3>
+            <p class="tl-place">University of Engineering and Technology (UET), Lahore</p>
+            <p>Coursework spanning network fundamentals, discrete mathematics, computer organization & assembly language, and information defense.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-date">2022 — 2024</span>
+          <div class="tl-body">
+            <h3>Higher Secondary School Certificate (FSc)</h3>
+            <p class="tl-place">Punjab Group of Colleges, Lahore</p>
+            <p>Graduated with distinction — A+ Grade qualification.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-date">2022</span>
+          <div class="tl-body">
+            <h3>Secondary School Certificate</h3>
+            <p class="tl-place">Sacred Heart Cathedral High School, Lahore</p>
+            <p>Recipient of the St. Catherine's Brilliance Award (Silver).</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- STOP 6: SUMMIT / CONTACT (Center) -->
-    <section id="contact" class="stop stop-hero" data-label="SUMMIT" data-deg="360°">
-      <div class="stop-card glass-panel contact-card">
-        <span class="eyebrow">06 — Summit</span>
-        <h2>Let’s build something <em>resilient.</em></h2>
-        <a href="mailto:khuld.eggstra@gmail.com" class="contact-email">khuld.eggstra@gmail.com</a>
-        <div class="social-row">
-          <a href="https://github.com/KhuldFatima" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/khuldfatima/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.youtube.com/@Khuldeggstra" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://instagram.com/khuldspace" target="_blank" rel="noopener">Instagram</a>
-        </div>
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section contact-section reveal">
+      <div class="section-label">06 — Contact</div>
+      <h2 class="section-title">Let’s build something <em>resilient.</em></h2>
+      <p class="contact-sub">Open to SOC operations discussions, cloud security research, and collaborative labs.</p>
+
+      <a href="mailto:khuld.eggstra@gmail.com" class="contact-email">khuld.eggstra@gmail.com</a>
+
+      <div class="social-row">
+        <a href="https://github.com/KhuldFatima" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/khuldfatima/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@Khuldeggstra" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://instagram.com/khuldspace" target="_blank" rel="noopener">Instagram</a>
       </div>
     </section>
 
   </main>
+
+  <footer class="footer">
+    <p>Khuld Fatima · 2026</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
